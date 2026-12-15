@@ -39,8 +39,8 @@ body.mode-landing #stageWrap{visibility:hidden}
 .stage::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(1100px 520px at 88% 112%,rgba(255,0,153,.07),transparent 62%)}
 
 /* ---------- Kopfzeile ---------- */
-.hdr{position:relative;z-index:3;height:84px;display:flex;align-items:center;gap:22px;margin-bottom:18px}
-.h-title{flex:1;min-width:0;margin:0;font-family:var(--display);font-weight:400;font-size:60px;line-height:1.05;letter-spacing:.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 4px 0 rgba(0,0,0,.35)}
+.hdr{position:relative;z-index:3;height:68px;display:flex;align-items:center;gap:22px;margin-bottom:14px}
+.h-title{flex:1;min-width:0;margin:0;font-family:var(--display);font-weight:400;font-size:45px;line-height:1.1;letter-spacing:.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 3px 0 rgba(0,0,0,.35)}
 .hdr-right{display:flex;align-items:center;gap:12px;flex-shrink:0}
 .hostbar{display:flex;align-items:center;gap:10px}
 .hb{height:52px;padding:0 20px;border-radius:14px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.07);font-weight:800;font-size:18px;display:inline-flex;align-items:center;gap:10px;white-space:nowrap;transition:background .15s,transform .1s,box-shadow .2s,opacity .2s}
@@ -90,7 +90,7 @@ body.test-mode #stageWrap{top:52px}
 .btn-menu:hover{background:rgba(255,255,255,.18)}
 .burger{width:18px;height:12px;border-top:2.5px solid currentColor;border-bottom:2.5px solid currentColor;position:relative}
 .burger::after{content:'';position:absolute;left:0;right:0;top:50%;height:2.5px;margin-top:-1.25px;background:currentColor}
-.note-pop{position:absolute;z-index:6;top:112px;right:32px;width:470px;background:#fffbe6;color:#2a2410;border-radius:14px;padding:14px 16px;box-shadow:0 20px 40px rgba(0,0,0,.5);font-size:18px;line-height:1.45;display:none;cursor:pointer;white-space:pre-line}
+.note-pop{position:absolute;z-index:6;top:96px;right:32px;width:470px;background:#fffbe6;color:#2a2410;border-radius:14px;padding:14px 16px;box-shadow:0 20px 40px rgba(0,0,0,.5);font-size:18px;line-height:1.45;display:none;cursor:pointer;white-space:pre-line}
 .note-pop.show{display:block}
 .note-pop b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px;color:#7a6512}
 body.clean #hostBar,body.clean #testSwitch,body.clean .note-pop{display:none!important}
@@ -129,7 +129,11 @@ body.clean .btn-menu:hover{opacity:1}
 .fin-ps i{font-style:normal;width:28px;height:28px;border-radius:6px;display:grid;place-items:center;font-family:var(--chunky);font-size:15px;color:#fff;text-shadow:var(--ol-sm);background:var(--rc);box-shadow:inset 0 -4px 0 var(--acc)}
 .fin-avg{width:58px;text-align:right;font-weight:800;color:var(--mut);font-size:14px;white-space:nowrap}
 
-.pick-title{font-family:var(--display);font-size:66px;line-height:1.12;margin:14px 0 14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:74px;text-shadow:0 4px 0 rgba(0,0,0,.35)}
+.pick-head{--pt:36px;--ps:19px;margin:12px 0 12px;height:calc(var(--pt) * 1.08 * 2 + var(--ps) * 1.32 + 6px);display:flex;flex-direction:column;gap:6px;overflow:hidden;flex-shrink:0}
+.pick-title{font-family:var(--display);font-size:var(--pt);line-height:1.08;letter-spacing:.3px;text-shadow:0 3px 0 rgba(0,0,0,.35);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word;flex-shrink:0}
+.pick-sub{font-size:var(--ps);line-height:1.32;font-weight:600;color:#c9d6d1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.pick-head.two .pick-sub{-webkit-line-clamp:1}
+.pick-sub:empty{display:none}
 
 /* ---------- Status-Karten ---------- */
 .cards{display:grid;grid-template-columns:repeat(var(--cc,3),minmax(0,1fr));gap:16px;height:200px}
@@ -265,6 +269,7 @@ input[type=range]{width:100%;accent-color:var(--pink)}
 .pinfo{flex:1;min-width:0}
 .ptitle{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pnote{font-size:12.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.pnote.psub{color:#c9d6d1;font-weight:600}
 .chip{font-size:11px;font-weight:900;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.1);white-space:nowrap;letter-spacing:.4px;text-transform:uppercase}
 .chip.cur{background:var(--pink)}
 .chip.next{background:rgba(45,227,122,.18);color:#7df5ad}
@@ -342,8 +347,8 @@ body.mode-landing .landing{display:block}
 body:not(.is-mobile) .stage[data-tier="4"] .main{grid-template-columns:34fr 66fr}
 body:not(.is-mobile) .stage[data-tier="5"] .main{grid-template-columns:30fr 70fr}
 body:not(.is-mobile) .stage[data-tier="6"] .main{grid-template-columns:27fr 73fr}
-body:not(.is-mobile) .stage[data-tier="5"] .pick-title{font-size:58px;min-height:66px}
-body:not(.is-mobile) .stage[data-tier="6"] .pick-title{font-size:46px;min-height:58px}
+body:not(.is-mobile) .stage[data-tier="5"] .pick-head{--pt:32px;--ps:17px}
+body:not(.is-mobile) .stage[data-tier="6"] .pick-head{--pt:28px;--ps:15px}
 body:not(.is-mobile) .stage[data-tier="6"] .st{font-size:14px;white-space:nowrap;letter-spacing:0}
 body:not(.is-mobile) .stage[data-tier="4"] .card .cn{font-size:22px;padding:0 10px}
 body:not(.is-mobile) .stage[data-tier="4"] .st{font-size:18px}
@@ -391,7 +396,7 @@ body:not(.is-mobile) .stage[data-tier="6"] .fin-badge small{display:none}
 body.is-mobile #stageWrap{position:static;overflow:visible}
 body.is-mobile .stage{position:relative;width:auto;height:auto;transform:none!important;padding:12px 12px 90px;min-height:100vh;left:auto!important;top:auto!important}
 body.is-mobile .hdr{height:auto;flex-wrap:wrap;gap:10px;margin-bottom:12px}
-body.is-mobile .h-title{font-size:30px;flex-basis:100%;white-space:normal}
+body.is-mobile .h-title{font-size:23px;flex-basis:100%;white-space:normal}
 body.is-mobile .hdr-right{flex-wrap:wrap;width:100%;justify-content:space-between;gap:8px}
 body.is-mobile .hostbar{flex-wrap:wrap;gap:6px}
 body.is-mobile .hb{height:42px;font-size:14px;padding:0 12px;border-radius:12px}
@@ -412,7 +417,8 @@ body.is-mobile .progress{min-width:0;align-items:flex-start}
 body.is-mobile .note-pop{position:fixed;top:auto;bottom:16px;left:12px;right:12px;width:auto}
 body.is-mobile .main{display:flex;flex-direction:column;gap:14px}
 body.is-mobile .showcase{flex:none;height:min(46vh,64vw)}
-body.is-mobile .pick-title{font-size:32px;min-height:0;margin:10px 0}
+body.is-mobile .pick-head{--pt:26px;--ps:15px;height:auto;margin:10px 0}
+body.is-mobile .pick-head.two .pick-sub{-webkit-line-clamp:2}
 body.is-mobile .cards{height:auto;gap:8px}
 body.is-mobile .card{padding:8px 6px;min-height:112px;border-width:2px;border-radius:12px}
 body.is-mobile .card .cn{font-size:17px;padding:0 10px}
@@ -493,7 +499,7 @@ body.is-mobile .fin-ps i{width:24px;height:24px;font-size:12px}
           </div>
           <div id="countdown" class="cd"><div id="cdNum" class="cd-num"></div><div class="cd-spin"></div><div id="cdSub" class="cd-sub"></div></div>
         </div>
-        <div id="pickTitle" class="pick-title"></div>
+        <div id="pickHead" class="pick-head"><div id="pickTitle" class="pick-title"></div><div id="pickSub" class="pick-sub"></div></div>
         <div id="cards" class="cards"></div>
       </section>
       <section class="right"><div id="board" class="board"></div></section>
@@ -697,7 +703,7 @@ function defaultSet(){ return {title:'Blind Ranking: Thema', names:['Spieler 1',
 function normPick(p){
   if (!p || typeof p!=='object') return null;
   const src=safeSrc(p.src||p.image||p.url||'');
-  return {id:(typeof p.id==='string' && p.id) ? p.id.slice(0,40) : uid(), title:String(p.title ?? p.name ?? '').slice(0,120), src, thumb:safeSrc(p.thumb||'')||src, note:String(p.note ?? '').slice(0,2000)};
+  return {id:(typeof p.id==='string' && p.id) ? p.id.slice(0,40) : uid(), title:String(p.title ?? p.name ?? '').slice(0,120), subtitle:String(p.subtitle ?? p.sub ?? '').slice(0,200), src, thumb:safeSrc(p.thumb||'')||src, note:String(p.note ?? '').slice(0,2000)};
 }
 function normalizeSet(s){
   const d=defaultSet();
@@ -752,7 +758,8 @@ function demoSvg(emoji, c1, c2){
   return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
 }
 function demoSet(){
-  const mk=([t,e,a,b])=>{ const src=demoSvg(e,a,b); return {id:uid(), title:t, src, thumb:src, note:''}; };
+  const subs={Pizza:'Italienischer Klassiker aus dem Steinofen', Sushi:'Reis, roher Fisch und Nori', Burger:'Brötchen, Patty, alles drauf', Tacos:'Mexikanisch, knusprig oder weich', Pasta:'Nudeln in allen Formen', Ramen:'Japanische Nudelsuppe', 'Döner':'Der Imbiss-Klassiker', Pfannkuchen:'Süß oder herzhaft', Salat:'Das Gesunde in der Runde', Eiscreme:'Kugel oder Softeis'};
+  const mk=([t,e,a,b])=>{ const src=demoSvg(e,a,b); return {id:uid(), title:t, subtitle:subs[t]||'', src, thumb:src, note:''}; };
   const picks=[['Pizza','🍕','#ff7a59','#c2185b'],['Sushi','🍣','#26c6da','#283593'],['Burger','🍔','#ffb300','#e65100'],['Tacos','🌮','#9ccc65','#2e7d32'],['Pasta','🍝','#ffd54f','#f57c00'],['Ramen','🍜','#ef5350','#6a1b9a'],['Döner','🥙','#ffcc80','#8d6e63'],['Pfannkuchen','🥞','#ffe082','#ff8f00'],['Salat','🥗','#a5d6a7','#00796b'],['Eiscreme','🍦','#f8bbd0','#7e57c2']].map(mk);
   const backups=[['Croissant','🥐','#ffe0b2','#bf360c'],['Brezel','🥨','#d7ccc8','#5d4037'],['Curry','🍛','#ffca28','#d84315']].map(mk);
   picks[0].note='Demo-Notiz: Nur der Spielleiter sieht diesen Text.';
@@ -969,6 +976,7 @@ const Host = {
 
   findPick(id){ return this.set.picks.find(p=>p.id===id) || this.set.backups.find(p=>p.id===id) || null; },
   titleOf(id){ const p=this.findPick(id); return p ? p.title : ((this.game.meta[id]||{}).title || '?'); },
+  subOf(id){ const p=this.findPick(id); return p ? (p.subtitle||'') : ((this.game.meta[id]||{}).subtitle || ''); },
   media(id){ const p=this.findPick(id); return p ? {src:p.src, thumb:p.thumb||p.src} : null; },
   nextPick(){ return this.set.picks.find(p=>!this.game.played.includes(p.id)) || null; },
 
@@ -977,7 +985,7 @@ const Host = {
     return {
       title:s.title, names:s.names.slice(), bg:s.settings.background,
       round:g.round, total:PLACES, phase:g.phase, roundKey:g.roundKey, cdSeq:g.cdSeq,
-      current: g.currentId ? {id:g.currentId, title:this.titleOf(g.currentId)} : null,
+      current: g.currentId ? {id:g.currentId, title:this.titleOf(g.currentId), subtitle:this.subOf(g.currentId)} : null,
       blurred:g.blurred, blurDur:g.blurDur, blurPx:s.settings.blurPx,
       locked:g.locked.slice(), connected:range(this.n()).map(i=>this.mode==='test' ? true : !!this.slotConn[i]),
       revealed:g.revealed.slice(),
@@ -1078,7 +1086,7 @@ const Host = {
   release(){
     if (!this.canRelease()) return;
     const g=this.game, p=this.nextPick();
-    g.round++; g.played.push(p.id); g.meta[p.id]={title:p.title}; g.currentId=p.id; g.phase='voting'; g.roundKey=uid(8);
+    g.round++; g.played.push(p.id); g.meta[p.id]={title:p.title, subtitle:p.subtitle||''}; g.currentId=p.id; g.phase='voting'; g.roundKey=uid(8);
     g.locked=Array(this.n()).fill(false); g.revealed=Array(this.n()).fill(null); g.blurred=true; g.blurDur=0; g.waiting=false;
     App.noteOpen=false;
     this.broadcastMedia(p.id, true);
@@ -1169,7 +1177,7 @@ const Host = {
     if (bi<0 || mi<0) return;
     const b=this.set.backups[bi], cur=this.set.picks[mi];
     this.set.picks[mi]=b; this.set.backups.splice(bi,1); this.set.backups.unshift(cur);
-    g.played[g.played.length-1]=b.id; delete g.meta[cur.id]; g.meta[b.id]={title:b.title};
+    g.played[g.played.length-1]=b.id; delete g.meta[cur.id]; g.meta[b.id]={title:b.title, subtitle:b.subtitle||''};
     g.currentId=b.id; g.roundKey=uid(8); g.locked=Array(this.n()).fill(false); g.blurred=true; g.blurDur=0;
     App.noteOpen=false;
     this.broadcastMedia(b.id, true);
@@ -1536,12 +1544,13 @@ function phHTML(vm){
 }
 
 function renderShowcase(vm){
-  const pub=vm.pub, sc=$('#showcase'), img=$('#scImg'), ph=$('#scPh'), fin=$('#scFinale'), pt=$('#pickTitle');
+  const pub=vm.pub, sc=$('#showcase'), img=$('#scImg'), ph=$('#scPh'), fin=$('#scFinale');
+  const pt={set:(t,sub)=>setPickHead(t,sub)};
   const finished=pub.phase==='finished';
   sc.classList.toggle('finale', finished);
-  if (finished){ setHTML(fin, finaleHTML(vm)); setText(pt, '🏁 Alle Picks platziert'); img.hidden=true; ph.hidden=true; sc._id=null; sc._src=null; return; }
+  if (finished){ setHTML(fin, finaleHTML(vm)); pt.set('🏁 Alle Picks platziert',''); img.hidden=true; ph.hidden=true; sc._id=null; sc._src=null; return; }
   const cur=pub.current;
-  if (!cur){ img.hidden=true; img.classList.remove('in'); sc._id=null; sc._src=null; ph.hidden=false; setHTML(ph, phHTML(vm)); setText(pt, ''); return; }
+  if (!cur){ img.hidden=true; img.classList.remove('in'); sc._id=null; sc._src=null; ph.hidden=false; setHTML(ph, phHTML(vm)); pt.set('',''); return; }
   const m=vm.media(cur.id), src=(m && m.src) || '';
   if (sc._id!==cur.id){ sc._id=cur.id; sc._src=null; sc._err=false; img.style.transition='none'; img.classList.add('blurred'); img.classList.remove('in'); img._blur=true; void img.offsetWidth; }
   if (sc._src!==src){
@@ -1561,7 +1570,17 @@ function renderShowcase(vm){
     img.style.transition=`filter ${d}ms cubic-bezier(.25,.8,.25,1), transform ${d}ms cubic-bezier(.25,.8,.25,1), opacity .45s ease`;
     img.classList.toggle('blurred', want); img._blur=want; img._bpx=pub.blurPx;
   }
-  setText(pt, cur.title);
+  pt.set(cur.title, cur.subtitle||'');
+}
+function setPickHead(title, sub){
+  const head=$('#pickHead'), t=$('#pickTitle'), s=$('#pickSub');
+  const tier=$('#stage').dataset.tier||'', mob=document.body.classList.contains('is-mobile');
+  const key=title+'\u0000'+sub+'\u0000'+tier+'\u0000'+mob;
+  if (head._k===key) return; head._k=key;
+  setText(t, title); setText(s, sub); t.title=title; s.title=sub;
+  head.classList.remove('two');
+  const lh=parseFloat(getComputedStyle(t).lineHeight)||40;
+  head.classList.toggle('two', t.offsetHeight>lh*1.5);
 }
 
 function finaleHTML(vm){
@@ -1763,6 +1782,7 @@ function editPick(list, id){
   const heading = isNew ? (list==='picks' ? 'Neuer Haupt-Pick' : 'Neuer Backup-Pick') : 'Pick bearbeiten';
   const m=Modal.open(`<h3>${heading}</h3>
     <label class="fld"><span>Titel / Name des Items</span><input id="peTitle" maxlength="120" value="${esc(p?p.title:'')}" placeholder="z. B. Pizza"></label>
+    <label class="fld mt"><span>Untertitel – kurze Erklärung (optional, erscheint unter dem Titel)</span><input id="peSub" maxlength="200" value="${esc(p?(p.subtitle||''):'')}" placeholder="z. B. Italienischer Klassiker aus dem Steinofen"></label>
     <div class="fld mt"><span>Bild</span>
       <div class="dropzone" id="peDrop" tabindex="0"><img id="pePrev" alt="" hidden><div class="dz-hint">Bild hierher ziehen oder klicken zum Auswählen<br>– oder mit Strg/Cmd + V einfügen</div><button class="ib dz-x" id="peClear" title="Bild entfernen" hidden>✕</button></div>
       <div class="row mt"><input class="inp grow" id="peUrl" placeholder="… oder Bild-URL (https://…)" value="${esc(p && /^https?:/i.test(p.src) ? p.src : '')}"><button class="btn" id="peUrlBtn">URL laden</button></div>
@@ -1791,7 +1811,7 @@ function editPick(list, id){
     const it=items.find(x=>/^image\//.test(x.type));
     if (it){ e.preventDefault(); useFile(it.getAsFile()); return; }
     const a=document.activeElement;
-    if (a===q('#peUrl') || a===q('#peTitle') || a===q('#peNote')) return;
+    if (a===q('#peUrl') || a===q('#peTitle') || a===q('#peSub') || a===q('#peNote')) return;
     const txt=(e.clipboardData && e.clipboardData.getData('text')||'').trim();
     if (/^https?:\/\/\S+$/i.test(txt)){ e.preventDefault(); q('#peUrl').value=txt; useUrl(); }
   }
@@ -1817,15 +1837,15 @@ function editPick(list, id){
     if (!title){ st('Bitte einen Titel eingeben.','err'); q('#peTitle').focus(); return; }
     const typed=q('#peUrl').value.trim();
     if (typed && typed!==img.src && /^https?:\/\/\S+$/i.test(typed)) img={src:typed, thumb:typed};
-    const note=q('#peNote').value.trim();
+    const note=q('#peNote').value.trim(), subtitle=q('#peSub').value.trim();
     if (isNew){
-      const np={id:uid(), title, src:img.src, thumb:img.thumb||img.src, note};
+      const np={id:uid(), title, subtitle, src:img.src, thumb:img.thumb||img.src, note};
       if (list==='picks' && Host.set.picks.length>=PLACES){ Host.set.backups.push(np); toast('Es gibt schon 10 Haupt-Picks – als Backup angelegt.','warn'); }
       else arr.push(np);
     } else {
       const changedImg = p.src!==img.src || p.thumb!==(img.thumb||img.src);
-      Object.assign(p, {title, src:img.src, thumb:img.thumb||img.src, note});
-      if (Host.game.meta[p.id]) Host.game.meta[p.id].title=title;
+      Object.assign(p, {title, subtitle, src:img.src, thumb:img.thumb||img.src, note});
+      if (Host.game.meta[p.id]){ Host.game.meta[p.id].title=title; Host.game.meta[p.id].subtitle=subtitle; }
       if (changedImg) Host.onPickMediaChanged(p.id);
     }
     Host.changed({set:true, game:false}); Drawer.render(); m.close();
@@ -1876,11 +1896,11 @@ function listsHTML(){
     const prevFree = i>0 && !g.played.includes(s.picks[i-1].id);
     const canSwap = s.backups.length && ((!played) || (isCur && g.phase==='voting'));
     return `<li class="prow ${cls}" data-id="${p.id}" data-list="picks"><span class="pnum">${i+1}</span>${thumbOf(p)}
-      <div class="pinfo"><div class="ptitle">${p.title?esc(p.title):'<em>ohne Titel</em>'}</div>${p.note?`<div class="pnote">📝 ${esc(p.note)}</div>`:''}</div>${chip}
+      <div class="pinfo"><div class="ptitle">${p.title?esc(p.title):'<em>ohne Titel</em>'}</div>${p.subtitle?`<div class="pnote psub">${esc(p.subtitle)}</div>`:''}${p.note?`<div class="pnote">📝 ${esc(p.note)}</div>`:''}</div>${chip}
       <div class="pacts"><button class="ib" data-a="up" ${!played&&prevFree?'':'disabled'} title="nach oben">↑</button><button class="ib" data-a="down" ${!played&&i<s.picks.length-1?'':'disabled'} title="nach unten">↓</button><button class="ib" data-a="swap" ${canSwap?'':'disabled'} title="${isCur?'Aktuellen Pick durch Backup ersetzen':'Gegen Backup tauschen'}">⇄</button><button class="ib" data-a="edit" title="bearbeiten">✎</button><button class="ib danger" data-a="del" ${played?'disabled':''} title="löschen">🗑</button></div></li>`;
   }).join('');
   const brows=s.backups.map((p,i)=>`<li class="prow" data-id="${p.id}" data-list="backups">${thumbOf(p)}
-      <div class="pinfo"><div class="ptitle">${p.title?esc(p.title):'<em>ohne Titel</em>'}</div>${p.note?`<div class="pnote">📝 ${esc(p.note)}</div>`:''}</div>
+      <div class="pinfo"><div class="ptitle">${p.title?esc(p.title):'<em>ohne Titel</em>'}</div>${p.subtitle?`<div class="pnote psub">${esc(p.subtitle)}</div>`:''}${p.note?`<div class="pnote">📝 ${esc(p.note)}</div>`:''}</div>
       <div class="pacts"><button class="ib" data-a="up" ${i>0?'':'disabled'} title="nach oben">↑</button><button class="ib" data-a="down" ${i<s.backups.length-1?'':'disabled'} title="nach unten">↓</button><button class="btn sm" data-a="insert" title="Statt eines Haupt-Picks einwechseln">⇄ Einwechseln</button><button class="ib" data-a="edit" title="bearbeiten">✎</button><button class="ib danger" data-a="del" title="löschen">🗑</button></div></li>`).join('');
   return `<div class="dr-sec" data-drop="picks"><div class="sec-head"><h3>Haupt-Picks <small>${s.picks.length}/${PLACES}</small></h3><div class="row"><button class="btn sm" data-a="bulk" data-list="picks">🖼 Mehrere Bilder …</button><button class="btn sm primary" data-a="add" data-list="picks" ${s.picks.length>=PLACES?'disabled':''}>+ Pick</button></div></div>
       ${s.picks.length ? `<ol class="plist">${rows}</ol>` : `<div class="empty-list">Noch keine Haupt-Picks. Bilder hierher ziehen oder „+ Pick“ klicken.<div class="row center mt"><button class="btn sm" data-a="demo">Demo-Set laden</button></div></div>`}
@@ -1981,7 +2001,7 @@ async function drawerAction(a, b){
     }
     case 'swap': {
       const isCur=id===g.currentId && g.phase==='voting';
-      const bid=await chooser(isCur ? 'Aktuellen Pick ersetzen durch …' : 'Gegen welchen Backup-Pick tauschen?', Host.set.backups.map(x=>({id:x.id, label:x.title||'ohne Titel', thumb:x.thumb||x.src, sub:x.note})));
+      const bid=await chooser(isCur ? 'Aktuellen Pick ersetzen durch …' : 'Gegen welchen Backup-Pick tauschen?', Host.set.backups.map(x=>({id:x.id, label:x.title||'ohne Titel', thumb:x.thumb||x.src, sub:x.subtitle||x.note})));
       if (!bid) return;
       if (isCur) Host.replaceCurrent(bid); else Host.swapMainBackup(id, bid);
       break;
@@ -2000,7 +2020,7 @@ async function drawerAction(a, b){
     }
     case 'replace-cur': {
       if (g.phase!=='voting') return;
-      const bid=await chooser('Aktuellen Pick ersetzen durch …', Host.set.backups.map(x=>({id:x.id, label:x.title||'ohne Titel', thumb:x.thumb||x.src, sub:x.note})));
+      const bid=await chooser('Aktuellen Pick ersetzen durch …', Host.set.backups.map(x=>({id:x.id, label:x.title||'ohne Titel', thumb:x.thumb||x.src, sub:x.subtitle||x.note})));
       if (bid) Host.replaceCurrent(bid); break;
     }
     case 'withdraw': if (await confirmBox('Den aktuellen Pick zurückziehen? Er bleibt in der Liste und wird als Nächstes erneut freigegeben.', {ok:'Zurückziehen'})) Host.withdrawRound(); break;
@@ -2187,7 +2207,8 @@ function bindEvents(){
     }
   });
 
-  window.addEventListener('resize', ()=>{ fitStage(); });
+  window.addEventListener('resize', ()=>{ fitStage(); App.requestRender(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(()=>{ const h=$('#pickHead'); if (h) h._k=null; App.requestRender(); });
   window.addEventListener('pagehide', ()=>{ try{ if (App.mode==='host' && Host.tx) Host.tx.destroy(); }catch{} });
 }
 
