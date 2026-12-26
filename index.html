@@ -134,6 +134,9 @@ body.clean .btn-menu:hover{opacity:1}
 .pick-sub{font-size:var(--ps);line-height:1.32;font-weight:600;color:#c9d6d1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
 .pick-head.two .pick-sub{-webkit-line-clamp:1}
 .pick-sub:empty{display:none}
+.pick-head.masked .pick-title{color:rgba(255,255,255,.28);letter-spacing:4px}
+.pick-head.appear .pick-title,.pick-head.appear .pick-sub{animation:titleIn .55s cubic-bezier(.2,.9,.3,1)}
+@keyframes titleIn{from{opacity:0;transform:translateY(10px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
 
 /* ---------- Status-Karten ---------- */
 .cards{display:grid;grid-template-columns:repeat(var(--cc,3),minmax(0,1fr));gap:16px;height:200px}
@@ -752,7 +755,7 @@ function normalizeSet(s){
   return out;
 }
 function defaultGame(n=3){
-  return {phase:'idle', round:0, played:[], meta:{}, currentId:null, roundKey:null, cdSeq:0, blurred:true, blurDur:0,
+  return {phase:'idle', round:0, played:[], meta:{}, currentId:null, roundKey:null, cdSeq:0, blurred:true, blurDur:0, titleShown:false,
     locked:Array(n).fill(false), revealed:Array(n).fill(null), boards:range(n).map(()=>Array(PLACES).fill(null)),
     history:[], revealSeq:0, lastReveal:null, waiting:false};
 }
@@ -1001,12 +1004,13 @@ const Host = {
     this.set=normalizeSet(await Store.get('br.set'));
     this.game=normalizeGame(await Store.get('br.game.'+mode), this.n());
     if (this.game.phase==='countdown') this.game.phase='voting';
+    if (typeof this.game.titleShown!=='boolean' || !this.game.blurred) this.game.titleShown=!this.game.blurred;
     this.game.waiting=false;
     const N=this.n(); this.conns=new Map(); this.slotConn=Array(N).fill(null); this.pending=Array(N).fill(null); this.slotOwner=Array(N).fill(null);
     this.sealed={}; this._gone={}; this._goneT={};
     this.active=true;
   },
-  stop(){ Object.values(this._goneT||{}).forEach(clearTimeout); clearTimeout(this.cdTimer); clearTimeout(this.autoT); clearInterval(this.sweepT); try{ this.tx && this.tx.destroy && this.tx.destroy(); }catch{} this.tx=null; this.active=false; },
+  stop(){ Object.values(this._goneT||{}).forEach(clearTimeout); clearTimeout(this.titleT); clearTimeout(this.cdTimer); clearTimeout(this.autoT); clearInterval(this.sweepT); try{ this.tx && this.tx.destroy && this.tx.destroy(); }catch{} this.tx=null; this.active=false; },
   setCode(c){ this.code=c; try{ localStorage.setItem('br.host.room', c); }catch{} App.requestRender(); },
   _saveSet: debounce(async function(){ if (!Host.active) return; Host.storeWhere=await Store.set('br.set', Host.set); }, 500),
   _saveGame: debounce(function(){ if (!Host.active) return; Store.set('br.game.'+Host.mode, Host.game); }, 250),
@@ -1025,7 +1029,7 @@ const Host = {
     return {
       title:s.title, names:s.names.slice(), bg:s.settings.background,
       round:g.round, total:PLACES, phase:g.phase, roundKey:g.roundKey, cdSeq:g.cdSeq,
-      current: g.currentId ? {id:g.currentId, title:this.titleOf(g.currentId), subtitle:this.subOf(g.currentId)} : null,
+      current: g.currentId ? (g.titleShown ? {id:g.currentId, title:this.titleOf(g.currentId), subtitle:this.subOf(g.currentId)} : {id:g.currentId, title:'', subtitle:'', hidden:true}) : null,
       blurred:g.blurred, blurDur:g.blurDur, blurPx:s.settings.blurPx,
       locked:g.locked.slice(), connected:range(this.n()).map(i=>this.mode==='test' ? true : !!this.slotConn[i]),
       revealed:g.revealed.slice(),
@@ -1144,7 +1148,8 @@ const Host = {
     if (!this.canRelease()) return;
     const g=this.game, p=this.nextPick();
     g.round++; g.played.push(p.id); g.meta[p.id]={title:p.title, subtitle:p.subtitle||''}; g.currentId=p.id; g.phase='voting'; g.roundKey=uid(8);
-    g.locked=Array(this.n()).fill(false); g.revealed=Array(this.n()).fill(null); g.blurred=true; g.blurDur=0; g.waiting=false;
+    g.locked=Array(this.n()).fill(false); g.revealed=Array(this.n()).fill(null); g.blurred=true; g.blurDur=0; g.titleShown=false; g.waiting=false;
+    clearTimeout(this.titleT);
     App.noteOpen=false;
     this.broadcastMedia(p.id, true);
     this.changed();
@@ -1159,8 +1164,15 @@ const Host = {
   setBlur(blurred, dur){
     const g=this.game; if (!g.currentId) return;
     if (!blurred) clearTimeout(this.autoT);
+    clearTimeout(this.titleT);
     g.blurred=!!blurred; g.blurDur = dur!=null ? dur : (blurred ? 350 : this.set.settings.unblurSec*1000);
+    if (blurred) g.titleShown=false;
     this.changed();
+    // Titel erst zeigen, wenn die Entblur-Animation vorbei ist
+    if (!blurred && !g.titleShown){
+      const rk=g.roundKey, id=g.currentId;
+      this.titleT=setTimeout(()=>{ if (this.game.roundKey===rk && this.game.currentId===id && !this.game.blurred){ this.game.titleShown=true; this.changed(); } }, Math.max(0, g.blurDur));
+    }
   },
   // Die Wahl wird beim Einloggen nur im Speicher dieses Browsers abgelegt – nie angezeigt, nie gespeichert, nie weitergeschickt.
   // So kann sofort nach dem Countdown aufgedeckt werden, auch wenn ein Handy gerade gesperrt ist.
@@ -1215,6 +1227,7 @@ const Host = {
     g.phase = g.round>=PLACES ? 'finished' : 'revealed';
     g.waiting=false; this.pending=Array(this.n()).fill(null); this.cdDone=false; this.sealed={};
     if (g.blurred){ g.blurred=false; g.blurDur=500; }
+    clearTimeout(this.titleT); g.titleShown=true;
     this.changed();
   },
   abortCountdown(msg){
@@ -1249,7 +1262,7 @@ const Host = {
     const b=this.set.backups[bi], cur=this.set.picks[mi];
     this.set.picks[mi]=b; this.set.backups.splice(bi,1); this.set.backups.unshift(cur);
     g.played[g.played.length-1]=b.id; delete g.meta[cur.id]; g.meta[b.id]={title:b.title, subtitle:b.subtitle||''};
-    g.currentId=b.id; g.roundKey=uid(8); g.locked=Array(this.n()).fill(false); g.blurred=true; g.blurDur=0;
+    g.currentId=b.id; g.roundKey=uid(8); g.locked=Array(this.n()).fill(false); g.blurred=true; g.blurDur=0; g.titleShown=false; clearTimeout(this.titleT);
     App.noteOpen=false;
     this.broadcastMedia(b.id, true);
     this.changed({set:true});
@@ -1616,7 +1629,7 @@ function phHTML(vm){
 
 function renderShowcase(vm){
   const pub=vm.pub, sc=$('#showcase'), img=$('#scImg'), ph=$('#scPh'), fin=$('#scFinale');
-  const pt={set:(t,sub)=>setPickHead(t,sub)};
+  const pt={set:(t,sub,hid,id)=>setPickHead(t,sub,hid,id)};
   const finished=pub.phase==='finished';
   sc.classList.toggle('finale', finished);
   if (finished){ setHTML(fin, finaleHTML(vm)); pt.set('🏁 Alle Picks platziert',''); img.hidden=true; ph.hidden=true; sc._id=null; sc._src=null; return; }
@@ -1632,7 +1645,8 @@ function renderShowcase(vm){
   if (!src || sc._err){
     ph.hidden=false; img.hidden=!!sc._err || !src;
     const loading = !sc._err && vm.kind!=='host' && !(m && m.src==='');
-    setHTML(ph, sc._err ? `<div class="ph-noimg">${esc(cur.title)}</div><div class="ph-s">⚠️ Bild konnte nicht geladen werden</div>` : (loading ? `<div class="ph-s"><span class="spin"></span>Bild wird geladen …</div>` : `<div class="ph-noimg">${esc(cur.title)}</div>`));
+    const nm = cur.hidden ? '?' : esc(cur.title);
+    setHTML(ph, sc._err ? `<div class="ph-noimg">${nm}</div><div class="ph-s">⚠️ Bild konnte nicht geladen werden</div>` : (loading ? `<div class="ph-s"><span class="spin"></span>Bild wird geladen …</div>` : `<div class="ph-noimg">${nm}</div>`));
   } else ph.hidden=true;
   const want=!!pub.blurred;
   if (img._blur!==want || img._bpx!==pub.blurPx){
@@ -1641,14 +1655,20 @@ function renderShowcase(vm){
     img.style.transition=`filter ${d}ms cubic-bezier(.25,.8,.25,1), transform ${d}ms cubic-bezier(.25,.8,.25,1), opacity .45s ease`;
     img.classList.toggle('blurred', want); img._blur=want; img._bpx=pub.blurPx;
   }
-  pt.set(cur.title, cur.subtitle||'');
+  pt.set(cur.title, cur.subtitle||'', !!cur.hidden, cur.id);
 }
-function setPickHead(title, sub){
+function setPickHead(title, sub, hidden, id){
   const head=$('#pickHead'), t=$('#pickTitle'), s=$('#pickSub');
   const tier=$('#stage').dataset.tier||'', mob=document.body.classList.contains('is-mobile');
-  const key=title+'\u0000'+sub+'\u0000'+tier+'\u0000'+mob;
+  const key=title+'\u0000'+sub+'\u0000'+tier+'\u0000'+mob+'\u0000'+!!hidden;
   if (head._k===key) return; head._k=key;
-  setText(t, title); setText(s, sub); t.title=title; s.title=sub;
+  // Solange das Bild unscharf ist, steht hier nur ein Platzhalter – der Titel erscheint erst beim Scharfstellen
+  const appear = !hidden && head._hid && head._id===id && !!id;
+  head._hid=!!hidden; head._id=id;
+  head.classList.toggle('masked', !!hidden);
+  if (hidden){ title='? ? ?'; sub=''; }
+  setText(t, title); setText(s, sub); t.title=hidden?'':title; s.title=sub;
+  head.classList.remove('appear'); if (appear){ void head.offsetWidth; head.classList.add('appear'); }
   head.classList.remove('two');
   const lh=parseFloat(getComputedStyle(t).lineHeight)||40;
   head.classList.toggle('two', t.offsetHeight>lh*1.5);
